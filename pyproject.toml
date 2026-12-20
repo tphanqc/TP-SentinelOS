@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tp-sentinelos"
+version = "0.1.0"
+description = "Open-Source Autonomous Security Intelligence Platform with independent AgentTrust governance"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Thomas Phan" },
+]
+keywords = [
+  "security",
+  "ai-agents",
+  "soc",
+  "agent-trust",
+  "mcp",
+  "opa",
+  "threat-intelligence",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "alembic>=1.14.0",
+  "aiosqlite>=0.20.0",
+  "asyncpg>=0.30.0",
+  "cryptography>=44.0.0",
+  "fastapi>=0.115.6",
+  "httpx>=0.28.1",
+  "nats-py>=2.9.0",
+  "opentelemetry-api>=1.29.0",
+  "opentelemetry-sdk>=1.29.0",
+  "pgvector>=0.3.6",
+  "prometheus-client>=0.21.1",
+  "pydantic>=2.10.4",
+  "pydantic-settings>=2.7.0",
+  "pyjwt>=2.10.1",
+  "pyyaml>=6.0.2",
+  "redis>=5.2.1",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "typer>=0.15.1",
+  "uvicorn[standard]>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.14.1",
+  "pytest>=8.3.4",
+  "pytest-asyncio>=0.25.0",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.8.4",
+  "types-PyYAML>=6.0.12.20241221",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "core",
+  "security",
+  "agents",
+  "skills",
+  "integrations",
+  "intelligence",
+  "execution",
+  "learning",
+  "simulation",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [
+  "core",
+  "security",
+  "agents",
+  "skills",
+  "integrations",
+  "intelligence",
+  "execution",
+  "learning",
+  "simulation",
+  "tests",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "S", "ASYNC", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+namespace_packages = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "unit: fast isolated unit tests",
+  "integration: multi-subsystem integration tests",
+  "adversarial: security and red-team test scenarios",
+  "chaos: failure recovery and concurrency tests",
+]
