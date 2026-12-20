@@ -222,5 +222,29 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# plan 
+# Local AI agent plans, docs, configs, rules & skills (local only — never push to remote git)
 .plan/
+.agent/
+.agents/
+_agent/
+_agents/
+.gemini/
+.claude/
+.cursor/
+.codex/
+.windsurf/
+.opencode/
+.cline/
+.roo/
+.aider*
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+.cursorrules
+.clinerules
+.windsurfrules
+skills-lock.json
+skills.lock
+.skills/
+mcp_config.json
+hooks.json
