@@ -76,18 +76,7 @@ packages = [
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = [
-  "core",
-  "security",
-  "agents",
-  "skills",
-  "integrations",
-  "intelligence",
-  "execution",
-  "learning",
-  "simulation",
-  "tests",
-]
+src = ["."]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "S", "ASYNC", "RUF"]
@@ -108,8 +97,9 @@ explicit_package_bases = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --import-mode=importlib"
 markers = [
   "unit: fast isolated unit tests",
   "integration: multi-subsystem integration tests",
