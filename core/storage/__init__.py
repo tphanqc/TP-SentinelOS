@@ -1,6 +1,23 @@
-"""Async PostgreSQL/SQLite persistence layer, ORM models, and repositories."""
+"""Async PostgreSQL/SQLite persistence layer, EvidenceStore, and AssetInventory."""
 
+from core.storage.asset_inventory import (
+    DEFAULT_UNKNOWN_ASSET_CRITICALITY,
+    AssetEnvironment,
+    AssetInventory,
+    AssetKind,
+    AssetRecord,
+)
 from core.storage.db import DatabaseManager, build_database_manager
+from core.storage.evidence_store import (
+    EvidenceArtifact,
+    EvidenceBlobBackend,
+    EvidenceIntegrityError,
+    EvidenceNotFoundError,
+    EvidenceStore,
+    InMemoryBlobBackend,
+    LocalFilesystemBlobBackend,
+    S3CompatibleBlobBackend,
+)
 from core.storage.models import (
     AgentFindingORM,
     AuditEventORM,
@@ -24,19 +41,32 @@ from core.storage.repositories import (
 )
 
 __all__ = [
+    "DEFAULT_UNKNOWN_ASSET_CRITICALITY",
     "GENESIS_AUDIT_HASH",
     "AgentFindingORM",
     "AgentFindingRepository",
+    "AssetEnvironment",
+    "AssetInventory",
+    "AssetKind",
+    "AssetRecord",
     "AsyncUnitOfWork",
     "AuditEventORM",
     "AuditEventRepository",
     "Base",
     "DatabaseManager",
+    "EvidenceArtifact",
+    "EvidenceBlobBackend",
+    "EvidenceIntegrityError",
+    "EvidenceNotFoundError",
     "EvidenceRecordORM",
     "EvidenceRepository",
+    "EvidenceStore",
     "ImmutableRecordError",
+    "InMemoryBlobBackend",
     "InvestigationORM",
     "InvestigationRepository",
+    "LocalFilesystemBlobBackend",
+    "S3CompatibleBlobBackend",
     "SecurityEventORM",
     "SecurityEventRepository",
     "WorkflowCheckpointORM",
