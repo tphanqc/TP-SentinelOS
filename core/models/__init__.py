@@ -34,17 +34,28 @@ from core.models.egress_guard import (
     RedactionCategory,
     RedactionFinding,
 )
+from core.models.providers import (
+    AnthropicAdapter,
+    DeterministicMockAdapter,
+    GoogleGeminiAdapter,
+    LocalOpenAICompatibleAdapter,
+    OpenAIAdapter,
+)
 
 __all__ = [
+    "AnthropicAdapter",
     "ChatMessage",
     "ChatRole",
     "CostBudgetExceededError",
     "DataEgressBlockedError",
     "DataEgressGuard",
     "DataEgressPolicy",
+    "DeterministicMockAdapter",
     "EgressInspectionResult",
     "FinishReason",
+    "GoogleGeminiAdapter",
     "InvestigationCostSummary",
+    "LocalOpenAICompatibleAdapter",
     "ModelCapabilities",
     "ModelCostMeter",
     "ModelPricing",
@@ -54,6 +65,7 @@ __all__ = [
     "ModelRequest",
     "ModelResponse",
     "ModelSchemaValidationError",
+    "OpenAIAdapter",
     "ProviderHealth",
     "ProviderKind",
     "ProviderLocality",
