@@ -34,6 +34,12 @@ from core.models.egress_guard import (
     RedactionCategory,
     RedactionFinding,
 )
+from core.models.profiles import (
+    DEFAULT_ROLE_PROFILES,
+    RoutingProfile,
+    TaskComplexity,
+    get_default_profile,
+)
 from core.models.providers import (
     AnthropicAdapter,
     DeterministicMockAdapter,
@@ -41,8 +47,15 @@ from core.models.providers import (
     LocalOpenAICompatibleAdapter,
     OpenAIAdapter,
 )
+from core.models.router import (
+    ModelRouter,
+    NoEligibleModelError,
+    RoutedModelResult,
+    RoutingDecision,
+)
 
 __all__ = [
+    "DEFAULT_ROLE_PROFILES",
     "AnthropicAdapter",
     "ChatMessage",
     "ChatRole",
@@ -64,7 +77,9 @@ __all__ = [
     "ModelRateLimitError",
     "ModelRequest",
     "ModelResponse",
+    "ModelRouter",
     "ModelSchemaValidationError",
+    "NoEligibleModelError",
     "OpenAIAdapter",
     "ProviderHealth",
     "ProviderKind",
@@ -72,8 +87,13 @@ __all__ = [
     "ReasoningTier",
     "RedactionCategory",
     "RedactionFinding",
+    "RoutedModelResult",
+    "RoutingDecision",
+    "RoutingProfile",
+    "TaskComplexity",
     "TokenUsage",
     "ToolCallProposal",
     "ToolDefinition",
     "UsageLedgerEntry",
+    "get_default_profile",
 ]
