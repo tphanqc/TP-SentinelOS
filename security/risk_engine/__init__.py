@@ -1,2 +1,61 @@
-"""Deterministic 5-dimension action risk scoring and prohibited action denylist.
-"""
+"""Deterministic 5-dimension action risk scoring and prohibited action denylist."""
+
+from security.risk_engine.calculator import (
+    FORMULA_VERSION,
+    WEIGHT_BLAST_RADIUS,
+    WEIGHT_CONTEXTUAL,
+    WEIGHT_IMPACT,
+    WEIGHT_SENSITIVITY,
+    WEIGHT_UNCERTAINTY,
+    RiskAssessment,
+    RiskBand,
+    RiskEngine,
+    classify_risk_band,
+    compute_composite_risk,
+)
+from security.risk_engine.dimensions import (
+    DimensionScore,
+    RiskScoringContext,
+    clamp_score,
+    compute_blast_radius_score,
+    compute_contextual_risk_score,
+    compute_impact_score,
+    compute_sensitivity_score,
+    compute_uncertainty_score,
+    resolve_target_asset,
+)
+from security.risk_engine.prohibited import (
+    PROHIBITED_ACTIONS,
+    ProhibitedActionCheck,
+    check_prohibited_action,
+    is_prohibited_tool,
+    normalize_tool_id,
+)
+
+__all__ = [
+    "FORMULA_VERSION",
+    "PROHIBITED_ACTIONS",
+    "WEIGHT_BLAST_RADIUS",
+    "WEIGHT_CONTEXTUAL",
+    "WEIGHT_IMPACT",
+    "WEIGHT_SENSITIVITY",
+    "WEIGHT_UNCERTAINTY",
+    "DimensionScore",
+    "ProhibitedActionCheck",
+    "RiskAssessment",
+    "RiskBand",
+    "RiskEngine",
+    "RiskScoringContext",
+    "check_prohibited_action",
+    "clamp_score",
+    "classify_risk_band",
+    "compute_blast_radius_score",
+    "compute_composite_risk",
+    "compute_contextual_risk_score",
+    "compute_impact_score",
+    "compute_sensitivity_score",
+    "compute_uncertainty_score",
+    "is_prohibited_tool",
+    "normalize_tool_id",
+    "resolve_target_asset",
+]
