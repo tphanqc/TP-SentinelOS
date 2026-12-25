@@ -7,10 +7,17 @@ from core.runtime.agent_base import (
     ToolGatewayPort,
     ToolInvocationStatus,
 )
+from core.runtime.app import create_app
 from core.runtime.context import (
     ExecutionContext,
     InMemoryWorkingMemory,
     WorkingMemoryPort,
+)
+from core.runtime.lifecycle import (
+    DependencyHealth,
+    HealthProbe,
+    ReadinessReport,
+    SentinelCore,
 )
 from core.runtime.runner import (
     AgentExecutionError,
@@ -28,10 +35,15 @@ __all__ = [
     "AgentSchemaRetryExhaustedError",
     "AgentTimeoutError",
     "BaseAgent",
+    "DependencyHealth",
     "ExecutionContext",
+    "HealthProbe",
     "InMemoryWorkingMemory",
+    "ReadinessReport",
+    "SentinelCore",
     "ToolExecutionResult",
     "ToolGatewayPort",
     "ToolInvocationStatus",
     "WorkingMemoryPort",
+    "create_app",
 ]
