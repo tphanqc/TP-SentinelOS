@@ -1,5 +1,19 @@
-"""Security Skills Framework: manifest schema, Ed25519 provenance signing, and AST scanner."""
+"""Security Skills Framework: manifests, provenance signing, AST scanning, and sandboxing."""
 
+from skills.framework.base_skill import (
+    BaseSkill,
+    SkillAuthorizationError,
+    SkillCrashError,
+    SkillExecutionError,
+    SkillExecutionResult,
+    SkillInvocationContext,
+    SkillOutputValidationError,
+    SkillPayloadLimitError,
+    SkillPermissionEscalationError,
+    SkillTimeoutError,
+    validate_skill_inputs,
+    validate_skill_output,
+)
 from skills.framework.manifest import (
     SemVer,
     SkillCategory,
@@ -15,6 +29,11 @@ from skills.framework.manifest import (
     check_dependency_compatibility,
     load_skill_manifest,
     parse_skill_manifest,
+)
+from skills.framework.sandbox_runner import (
+    DEFAULT_MAX_INPUT_BYTES,
+    SandboxedSkillRunner,
+    build_scrubbed_environment,
 )
 from skills.framework.scanner import (
     FORBIDDEN_IMPORTS_ALL,
@@ -42,24 +61,35 @@ from skills.framework.signing import (
 )
 
 __all__ = [
+    "DEFAULT_MAX_INPUT_BYTES",
     "FORBIDDEN_IMPORTS_ALL",
     "FORBIDDEN_IMPORTS_READ_ONLY",
     "MANIFEST_FILENAME",
     "PROVENANCE_FILENAME",
     "SIGNATURE_FILENAME",
+    "BaseSkill",
     "ProvenanceFileEntry",
     "ProvenanceVerificationResult",
+    "SandboxedSkillRunner",
     "ScanSeverity",
     "ScanViolation",
     "SemVer",
+    "SkillAuthorizationError",
     "SkillCategory",
+    "SkillCrashError",
     "SkillDependencies",
     "SkillDependencySpec",
     "SkillEvaluationSpec",
+    "SkillExecutionError",
+    "SkillExecutionResult",
     "SkillExecutionSpec",
     "SkillInputSpec",
     "SkillInputType",
+    "SkillInvocationContext",
     "SkillManifest",
+    "SkillOutputValidationError",
+    "SkillPayloadLimitError",
+    "SkillPermissionEscalationError",
     "SkillProvenance",
     "SkillProvenanceError",
     "SkillRiskLevel",
@@ -68,12 +98,16 @@ __all__ = [
     "SkillSignatureError",
     "SkillStaticScanner",
     "SkillTamperError",
+    "SkillTimeoutError",
     "TrustedPublisherKeyring",
     "UnsafePackagePathError",
+    "build_scrubbed_environment",
     "check_dependency_compatibility",
     "collect_skill_tree_hashes",
     "load_skill_manifest",
     "parse_skill_manifest",
     "sign_skill_package",
+    "validate_skill_inputs",
+    "validate_skill_output",
     "verify_skill_package",
 ]
