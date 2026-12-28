@@ -1,4 +1,4 @@
-"""MCP Security Gateway: server trust registry, discovery, and token delegation validation."""
+"""MCP Security Gateway: registry, discovery, auth, inspection, injection guard, and DLP."""
 
 from integrations.mcp.auth import (
     DEFAULT_MAX_DELEGATION_DEPTH,
@@ -16,6 +16,28 @@ from integrations.mcp.client import (
     MCPTransport,
     MCPTransportError,
 )
+from integrations.mcp.dlp import (
+    PII_DLP_CATEGORIES,
+    SECRET_DLP_CATEGORIES,
+    DLPCategory,
+    DLPFinding,
+    DLPInspectionResult,
+    SecretAndPIIDetector,
+)
+from integrations.mcp.injection_guard import (
+    InjectionCategory,
+    InjectionFinding,
+    InjectionRiskLevel,
+    PromptInjectionGuard,
+    PromptInjectionInspectionResult,
+)
+from integrations.mcp.inspector import (
+    ArgumentViolation,
+    InspectorSeverity,
+    MCPArgumentInspector,
+    MCPArgumentViolationError,
+    OutboundInspectionResult,
+)
 from integrations.mcp.registry import (
     MCPRegistryError,
     MCPSchemaRugPullError,
@@ -31,8 +53,20 @@ from integrations.mcp.registry import (
 
 __all__ = [
     "DEFAULT_MAX_DELEGATION_DEPTH",
+    "PII_DLP_CATEGORIES",
+    "SECRET_DLP_CATEGORIES",
+    "ArgumentViolation",
+    "DLPCategory",
+    "DLPFinding",
+    "DLPInspectionResult",
     "HttpMCPTransport",
     "InMemoryMCPTransport",
+    "InjectionCategory",
+    "InjectionFinding",
+    "InjectionRiskLevel",
+    "InspectorSeverity",
+    "MCPArgumentInspector",
+    "MCPArgumentViolationError",
     "MCPAuthError",
     "MCPAuthValidator",
     "MCPAuthorizedContext",
@@ -50,6 +84,10 @@ __all__ = [
     "MCPTransportType",
     "MCPTrustTier",
     "MCPTrustViolationError",
+    "OutboundInspectionResult",
     "PinnedMCPTool",
+    "PromptInjectionGuard",
+    "PromptInjectionInspectionResult",
+    "SecretAndPIIDetector",
     "compute_delegation_depth",
 ]
