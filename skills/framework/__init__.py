@@ -1,4 +1,4 @@
-"""Security Skills Framework: manifests, provenance signing, AST scanning, and sandboxing."""
+"""Security Skills Framework: manifests, signing, AST scanning, sandboxing, and registry."""
 
 from skills.framework.base_skill import (
     BaseSkill,
@@ -13,6 +13,14 @@ from skills.framework.base_skill import (
     SkillTimeoutError,
     validate_skill_inputs,
     validate_skill_output,
+)
+from skills.framework.installer import (
+    SkillEvaluationFailedError,
+    SkillEvaluationReport,
+    SkillPackageInstaller,
+    SkillSecurityRejectedError,
+    StagedSkillArtifact,
+    run_sandboxed_test_suite,
 )
 from skills.framework.manifest import (
     SemVer,
@@ -29,6 +37,13 @@ from skills.framework.manifest import (
     check_dependency_compatibility,
     load_skill_manifest,
     parse_skill_manifest,
+)
+from skills.framework.registry import (
+    InstalledSkillRecord,
+    SkillCompatibilityError,
+    SkillNotFoundError,
+    SkillRegistry,
+    SkillRegistryError,
 )
 from skills.framework.sandbox_runner import (
     DEFAULT_MAX_INPUT_BYTES,
@@ -68,6 +83,7 @@ __all__ = [
     "PROVENANCE_FILENAME",
     "SIGNATURE_FILENAME",
     "BaseSkill",
+    "InstalledSkillRecord",
     "ProvenanceFileEntry",
     "ProvenanceVerificationResult",
     "SandboxedSkillRunner",
@@ -76,9 +92,12 @@ __all__ = [
     "SemVer",
     "SkillAuthorizationError",
     "SkillCategory",
+    "SkillCompatibilityError",
     "SkillCrashError",
     "SkillDependencies",
     "SkillDependencySpec",
+    "SkillEvaluationFailedError",
+    "SkillEvaluationReport",
     "SkillEvaluationSpec",
     "SkillExecutionError",
     "SkillExecutionResult",
@@ -87,18 +106,24 @@ __all__ = [
     "SkillInputType",
     "SkillInvocationContext",
     "SkillManifest",
+    "SkillNotFoundError",
     "SkillOutputValidationError",
+    "SkillPackageInstaller",
     "SkillPayloadLimitError",
     "SkillPermissionEscalationError",
     "SkillProvenance",
     "SkillProvenanceError",
+    "SkillRegistry",
+    "SkillRegistryError",
     "SkillRiskLevel",
     "SkillScanReport",
+    "SkillSecurityRejectedError",
     "SkillSecuritySpec",
     "SkillSignatureError",
     "SkillStaticScanner",
     "SkillTamperError",
     "SkillTimeoutError",
+    "StagedSkillArtifact",
     "TrustedPublisherKeyring",
     "UnsafePackagePathError",
     "build_scrubbed_environment",
@@ -106,6 +131,7 @@ __all__ = [
     "collect_skill_tree_hashes",
     "load_skill_manifest",
     "parse_skill_manifest",
+    "run_sandboxed_test_suite",
     "sign_skill_package",
     "validate_skill_inputs",
     "validate_skill_output",
