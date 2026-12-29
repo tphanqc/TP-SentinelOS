@@ -1,4 +1,4 @@
-"""MCP Security Gateway: registry, discovery, auth, inspection, injection guard, and DLP."""
+"""MCP Security Gateway: registry, discovery, auth, inspection, injection, DLP, and proxy."""
 
 from integrations.mcp.auth import (
     DEFAULT_MAX_DELEGATION_DEPTH,
@@ -23,6 +23,12 @@ from integrations.mcp.dlp import (
     DLPFinding,
     DLPInspectionResult,
     SecretAndPIIDetector,
+)
+from integrations.mcp.gateway import (
+    MCPGatewayCallStatus,
+    MCPGatewayResult,
+    MCPSecurityGateway,
+    MCPToolCallRequest,
 )
 from integrations.mcp.injection_guard import (
     InjectionCategory,
@@ -72,11 +78,15 @@ __all__ = [
     "MCPAuthorizedContext",
     "MCPCapabilityDiscoveryService",
     "MCPDiscoveryReport",
+    "MCPGatewayCallStatus",
+    "MCPGatewayResult",
     "MCPRegistryError",
     "MCPSchemaRugPullError",
+    "MCPSecurityGateway",
     "MCPServerNotFoundError",
     "MCPServerRegistration",
     "MCPServerRegistry",
+    "MCPToolCallRequest",
     "MCPToolCallResponse",
     "MCPToolDescriptor",
     "MCPTransport",
