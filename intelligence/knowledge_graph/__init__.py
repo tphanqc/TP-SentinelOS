@@ -1,4 +1,4 @@
-"""Security Knowledge Graph: 10-entity §7.2 ontology, Apache AGE, and portable graph drivers."""
+"""Security Knowledge Graph: ontology, drivers, multi-hop queries, and graph service."""
 
 from intelligence.knowledge_graph.age_driver import (
     DEFAULT_AGE_GRAPH_NAME,
@@ -42,6 +42,22 @@ from intelligence.knowledge_graph.ontology import (
     VulnerabilityNode,
     normalize_node,
 )
+from intelligence.knowledge_graph.queries import (
+    AttackExposurePath,
+    BlastRadiusEstimate,
+    GraphPathStep,
+    ProtectingControl,
+    RelatedIncidentMatch,
+    compute_asset_blast_radius,
+    find_exposure_paths,
+    find_protecting_controls,
+    find_related_incidents,
+    resolve_node_id,
+)
+from intelligence.knowledge_graph.service import (
+    GraphRiskEnrichment,
+    KnowledgeGraphService,
+)
 
 __all__ = [
     "ALLOWED_EDGE_ENDPOINTS",
@@ -49,6 +65,8 @@ __all__ = [
     "MAX_GRAPH_TRAVERSAL_HOPS",
     "AgeQueryExecutor",
     "ApacheAGEGraphDriver",
+    "AttackExposurePath",
+    "BlastRadiusEstimate",
     "DeviceNode",
     "DomainNode",
     "EdgeType",
@@ -56,13 +74,18 @@ __all__ = [
     "GraphEndpointNotFoundError",
     "GraphError",
     "GraphNode",
+    "GraphPathStep",
+    "GraphRiskEnrichment",
     "IPAddressNode",
     "InMemoryGraphDriver",
     "InfrastructureDependencyNode",
     "KnowledgeGraphDriver",
+    "KnowledgeGraphService",
     "NetworkSegmentNode",
     "NodeLabel",
     "ProcessNode",
+    "ProtectingControl",
+    "RelatedIncidentMatch",
     "SecurityIncidentNode",
     "SqlAlchemyAgeExecutor",
     "SubgraphResult",
@@ -71,13 +94,18 @@ __all__ = [
     "TypedEntityNode",
     "UserNode",
     "VulnerabilityNode",
+    "compute_asset_blast_radius",
     "cypher_literal",
     "cypher_map",
     "decode_age_edge",
     "decode_age_vertex",
     "edge_matches_time_window",
+    "find_exposure_paths",
+    "find_protecting_controls",
+    "find_related_incidents",
     "merge_edge_records",
     "normalize_node",
     "parse_agtype_value",
+    "resolve_node_id",
     "validate_graph_name",
 ]
