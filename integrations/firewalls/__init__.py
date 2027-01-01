@@ -1,2 +1,53 @@
-"""Simulated lab firewall and read-only Cisco/Juniper network discovery adapters.
-"""
+"""Firewall adapters and stateful SimulatedFirewall for lab remediation & verification."""
+
+from integrations.firewalls.base import (
+    ActiveConnection,
+    ConnectionState,
+    FirewallAction,
+    FirewallAdapter,
+    FirewallAuthorizationError,
+    FirewallError,
+    FirewallMutationResult,
+    FirewallProhibitedOperationError,
+    FirewallProtocol,
+    FirewallRule,
+    FirewallRuleNotFoundError,
+    FirewallSnapshot,
+    FirewallSnapshotNotFoundError,
+    FirewallZone,
+    FlowVerificationResult,
+    PacketEvaluationResult,
+    StagedRuleChange,
+    ZoneExposure,
+    normalize_cidr,
+)
+from integrations.firewalls.simulated_firewall import (
+    SimulatedFirewall,
+    default_lab_rules,
+    default_lab_zones,
+)
+
+__all__ = [
+    "ActiveConnection",
+    "ConnectionState",
+    "FirewallAction",
+    "FirewallAdapter",
+    "FirewallAuthorizationError",
+    "FirewallError",
+    "FirewallMutationResult",
+    "FirewallProhibitedOperationError",
+    "FirewallProtocol",
+    "FirewallRule",
+    "FirewallRuleNotFoundError",
+    "FirewallSnapshot",
+    "FirewallSnapshotNotFoundError",
+    "FirewallZone",
+    "FlowVerificationResult",
+    "PacketEvaluationResult",
+    "SimulatedFirewall",
+    "StagedRuleChange",
+    "ZoneExposure",
+    "default_lab_rules",
+    "default_lab_zones",
+    "normalize_cidr",
+]
