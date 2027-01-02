@@ -1,0 +1,42 @@
+schema_version: "1.0"
+name: network_flow_analysis
+version: "1.0.0"
+category: network_security
+description: Analyze network flow records to identify suspicious communication patterns including C2 beaconing and outbound exfiltration.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: source_ip
+    type: string
+    required: true
+    description: Source host IPv4/IPv6 address.
+  - name: destination_ip
+    type: string
+    required: true
+    description: Destination IPv4/IPv6 address.
+  - name: time_range
+    type: string
+    required: true
+    description: Investigation window descriptor (e.g., 15m, 1h, 24h).
+  - name: flows
+    type: array
+    required: false
+    description: Optional Zeek conn.log or Suricata flow records for the target pair.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - network.flow.read
+execution:
+  mode: read_only
+  timeout: 30s
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

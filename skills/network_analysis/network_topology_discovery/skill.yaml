@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: network_topology_discovery
+version: "1.0.0"
+category: network_security
+description: Synthesize discovered firewall segments, exposure boundaries, and internal lateral connectivity into a normalized topology assessment.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: environment
+    type: string
+    required: false
+    description: Target deployment environment (dev, lab, staging, prod).
+  - name: topologies
+    type: array
+    required: true
+    description: Discovered firewall/router topology summaries (interfaces, segments, firewalls).
+  - name: connections
+    type: array
+    required: false
+    description: Optional internal lateral connection edges from Zeek metadata.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - network.topology.read
+execution:
+  mode: read_only
+  timeout: 25s
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

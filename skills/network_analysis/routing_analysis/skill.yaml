@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: routing_analysis
+version: "1.0.0"
+category: network_security
+description: Analyze Cisco and Juniper routing tables for unexpected default-route hijacks, RFC1918 egress leaks, and anomalous static overrides.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: device_id
+    type: string
+    required: true
+    description: Router or firewall device identifier.
+  - name: routes
+    type: array
+    required: true
+    description: Normalized RouteEntry records from Cisco or Juniper read-only discovery.
+  - name: expected_default_nexthop
+    type: string
+    required: false
+    description: Optional expected upstream default-gateway next-hop IP address.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - network.config.inspect
+execution:
+  mode: read_only
+  timeout: 20s
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

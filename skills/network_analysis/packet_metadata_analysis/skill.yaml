@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: packet_metadata_analysis
+version: "1.0.0"
+category: network_security
+description: Correlate Suricata EVE alerts and TLS/JA3/SNI packet metadata to detect malicious client fingerprints and C2 sessions.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: source_ip
+    type: string
+    required: false
+    description: Optional source IP filter.
+  - name: destination_ip
+    type: string
+    required: false
+    description: Optional destination IP filter.
+  - name: eve_records
+    type: array
+    required: true
+    description: Suricata EVE alert/tls/flow or Zeek ssl.log metadata records.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - network.logs.read
+execution:
+  mode: read_only
+  timeout: 25s
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

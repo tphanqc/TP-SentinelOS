@@ -1,0 +1,42 @@
+schema_version: "1.0"
+name: firewall_inspection
+version: "1.0.0"
+category: network_security
+description: Inspect ordered firewall ACL rules for overly permissive policies, exposed admin ports, shadowed rules, and target flow coverage.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: firewall_id
+    type: string
+    required: true
+    description: Logical identifier of the firewall being inspected.
+  - name: rules
+    type: array
+    required: false
+    description: Optional ordered list of normalized firewall rule objects.
+  - name: target_ip
+    type: string
+    required: false
+    description: Optional destination IP to check whether existing rules block or allow it.
+  - name: target_port
+    type: integer
+    required: false
+    description: Optional destination port for target flow evaluation.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - firewall.rules.read
+execution:
+  mode: read_only
+  timeout: 20s
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

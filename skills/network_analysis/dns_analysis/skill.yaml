@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: dns_analysis
+version: "1.0.0"
+category: network_security
+description: Analyze Zeek and Suricata DNS query/response logs for CNAME chains, DGA NXDOMAIN bursts, DNS tunneling, and fast-flux TTLs.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: source_ip
+    type: string
+    required: false
+    description: Optional internal source host IP filter.
+  - name: domain
+    type: string
+    required: false
+    description: Optional target domain filter.
+  - name: dns_logs
+    type: array
+    required: true
+    description: Normalized Zeek dns.log or Suricata EVE dns records.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - network.dns.analyze
+execution:
+  mode: read_only
+  timeout: 25s
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py
