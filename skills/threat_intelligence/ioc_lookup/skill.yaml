@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: ioc_lookup
+version: "1.0.0"
+category: threat_intelligence
+description: Correlate IP, domain, SHA-256 hash, and CVE indicators against OpenCTI enrichment and local threat feeds.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: indicator
+    type: string
+    required: true
+    description: Indicator value (IPv4/IPv6, FQDN domain, SHA-256 file hash, or CVE ID).
+  - name: indicator_type
+    type: string
+    required: false
+    description: Optional explicit indicator type (ip, domain, sha256, cve).
+  - name: opencti_data
+    type: object
+    required: false
+    description: Optional normalized OpenCTI enrichment payload supplied by the platform.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - threat_intel.ioc.lookup
+execution:
+  mode: read_only
+  timeout_seconds: 20
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: ip_reputation
+version: "1.0.0"
+category: threat_intelligence
+description: Assess IPv4/IPv6 reputation, ASN/exposure classification, and abuse history from OpenCTI and local feeds.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: ip_address
+    type: string
+    required: true
+    description: Target IPv4 or IPv6 address to assess.
+  - name: opencti_data
+    type: object
+    required: false
+    description: Optional OpenCTI IP observable enrichment payload.
+  - name: local_feed
+    type: object
+    required: false
+    description: Optional additional local threat feed override map keyed by IP address.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - threat_intel.ip.reputation
+execution:
+  mode: read_only
+  timeout_seconds: 20
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

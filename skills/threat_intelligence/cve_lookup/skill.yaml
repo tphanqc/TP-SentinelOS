@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: cve_lookup
+version: "1.0.0"
+category: threat_intelligence
+description: Enrich CVE identifiers with CVSS v3 severity, CISA KEV status, EPSS exploitability, and remediation urgency.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: cve_id
+    type: string
+    required: true
+    description: Canonical CVE identifier (e.g., CVE-2025-4321).
+  - name: opencti_data
+    type: object
+    required: false
+    description: Optional OpenCTI vulnerability enrichment payload.
+  - name: asset_criticality
+    type: integer
+    required: false
+    description: Optional affected asset criticality score (0-100) for remediation urgency weighting.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - threat_intel.cve.lookup
+execution:
+  mode: read_only
+  timeout_seconds: 20
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py

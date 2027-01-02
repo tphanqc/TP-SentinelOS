@@ -14,6 +14,12 @@ from skills.framework.base_skill import (
     validate_skill_inputs,
     validate_skill_output,
 )
+from skills.framework.dev_publisher import (
+    DEV_PUBLISHER_KEY_ID,
+    DEV_PUBLISHER_PUBLIC_KEY_B64,
+    build_dev_publisher_keyring,
+    get_dev_publisher_public_key,
+)
 from skills.framework.installer import (
     SkillEvaluationFailedError,
     SkillEvaluationReport,
@@ -77,6 +83,8 @@ from skills.framework.signing import (
 
 __all__ = [
     "DEFAULT_MAX_INPUT_BYTES",
+    "DEV_PUBLISHER_KEY_ID",
+    "DEV_PUBLISHER_PUBLIC_KEY_B64",
     "FORBIDDEN_IMPORTS_ALL",
     "FORBIDDEN_IMPORTS_READ_ONLY",
     "MANIFEST_FILENAME",
@@ -126,9 +134,11 @@ __all__ = [
     "StagedSkillArtifact",
     "TrustedPublisherKeyring",
     "UnsafePackagePathError",
+    "build_dev_publisher_keyring",
     "build_scrubbed_environment",
     "check_dependency_compatibility",
     "collect_skill_tree_hashes",
+    "get_dev_publisher_public_key",
     "load_skill_manifest",
     "parse_skill_manifest",
     "run_sandboxed_test_suite",

@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: domain_analysis
+version: "1.0.0"
+category: threat_intelligence
+description: Analyze FQDN domains for DGA entropy, DNS tunneling indicators, punycode spoofing, and threat-feed reputation.
+entrypoint: handler:run
+dependencies:
+  platform_min: "0.1.0"
+  skills: []
+inputs:
+  - name: domain
+    type: string
+    required: true
+    description: Fully qualified domain name to analyze.
+  - name: opencti_data
+    type: object
+    required: false
+    description: Optional OpenCTI Domain-Name enrichment payload.
+  - name: dns_records
+    type: array
+    required: false
+    description: Optional observed DNS answer records for resolution context.
+outputs:
+  - findings
+  - evidence
+  - confidence
+  - recommendations
+permissions:
+  - threat_intel.domain.analyze
+execution:
+  mode: read_only
+  timeout_seconds: 20
+security:
+  risk_level: low
+  requires_approval: false
+evaluation:
+  required: true
+  test_suite: tests/test_skill.py
