@@ -1,8 +1,9 @@
-"""Firewall adapters and stateful SimulatedFirewall for lab remediation & verification."""
+"""Firewall adapters, SimulatedFirewall, and read-only Cisco/Juniper discovery."""
 
 from integrations.firewalls.base import (
     ActiveConnection,
     ConnectionState,
+    DiscoveredFirewallTopology,
     FirewallAction,
     FirewallAdapter,
     FirewallAuthorizationError,
@@ -16,10 +17,34 @@ from integrations.firewalls.base import (
     FirewallSnapshotNotFoundError,
     FirewallZone,
     FlowVerificationResult,
+    MutatingCommandBlockedError,
+    NetworkInterfaceInfo,
     PacketEvaluationResult,
+    ReadOnlyCommandTransport,
+    RouteEntry,
     StagedRuleChange,
+    StaticCommandTransport,
     ZoneExposure,
     normalize_cidr,
+)
+from integrations.firewalls.cisco_readonly import (
+    CISCO_ALLOWED_COMMANDS,
+    CiscoPlatform,
+    CiscoReadOnlyAdapter,
+    CiscoReadOnlyCommand,
+    parse_cisco_acls,
+    parse_cisco_interfaces,
+    parse_cisco_routes,
+    validate_cisco_readonly_command,
+)
+from integrations.firewalls.juniper_readonly import (
+    JUNIPER_ALLOWED_COMMANDS,
+    JuniperReadOnlyAdapter,
+    JuniperReadOnlyCommand,
+    parse_juniper_interfaces,
+    parse_juniper_policies,
+    parse_juniper_routes,
+    validate_juniper_readonly_command,
 )
 from integrations.firewalls.simulated_firewall import (
     SimulatedFirewall,
@@ -28,8 +53,14 @@ from integrations.firewalls.simulated_firewall import (
 )
 
 __all__ = [
+    "CISCO_ALLOWED_COMMANDS",
+    "JUNIPER_ALLOWED_COMMANDS",
     "ActiveConnection",
+    "CiscoPlatform",
+    "CiscoReadOnlyAdapter",
+    "CiscoReadOnlyCommand",
     "ConnectionState",
+    "DiscoveredFirewallTopology",
     "FirewallAction",
     "FirewallAdapter",
     "FirewallAuthorizationError",
@@ -43,11 +74,26 @@ __all__ = [
     "FirewallSnapshotNotFoundError",
     "FirewallZone",
     "FlowVerificationResult",
+    "JuniperReadOnlyAdapter",
+    "JuniperReadOnlyCommand",
+    "MutatingCommandBlockedError",
+    "NetworkInterfaceInfo",
     "PacketEvaluationResult",
+    "ReadOnlyCommandTransport",
+    "RouteEntry",
     "SimulatedFirewall",
     "StagedRuleChange",
+    "StaticCommandTransport",
     "ZoneExposure",
     "default_lab_rules",
     "default_lab_zones",
     "normalize_cidr",
+    "parse_cisco_acls",
+    "parse_cisco_interfaces",
+    "parse_cisco_routes",
+    "parse_juniper_interfaces",
+    "parse_juniper_policies",
+    "parse_juniper_routes",
+    "validate_cisco_readonly_command",
+    "validate_juniper_readonly_command",
 ]

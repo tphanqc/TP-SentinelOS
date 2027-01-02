@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from typing import Literal, Protocol, runtime_checkable
 from uuid import UUID, uuid4
@@ -12,6 +13,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from core.schemas.actions import ActionEnvironment, ExecutionGrant
 from core.schemas.evidence import ensure_utc_datetime
 from integrations.base.connector import ConnectorError
+from intelligence.knowledge_graph.ontology import (
+    DeviceNode,
+    GraphEdge,
+    GraphNode,
+    NetworkSegmentNode,
+)
 
 FirewallAction = Literal["allow", "deny", "drop", "reject"]
 FirewallProtocol = Literal["any", "tcp", "udp", "icmp"]
@@ -39,6 +46,10 @@ class FirewallRuleNotFoundError(FirewallError):
 
 class FirewallSnapshotNotFoundError(FirewallError):
     """Raised when a referenced firewall configuration snapshot ID does not exist."""
+
+
+class MutatingCommandBlockedError(FirewallProhibitedOperationError):
+    """Raised when any non-allowlisted or mutating CLI command is attempted on a RO adapter."""
 
 
 def normalize_cidr(value: str) -> str:
@@ -333,3 +344,80 @@ class FirewallAdapter(Protocol):
     ) -> FirewallMutationResult:
         """Privileged write: roll back firewall configuration to `snapshot_id`."""
         ...
+
+
+class NetworkInterfaceInfo(BaseModel):
+    """Normalized network interface and IP/subnet binding discovered from a router/firewall."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    name: str = Field(min_length=1, max_length=128)
+    ip_address: str | None = None
+    cidr: str | None = None
+    vlan_id: int | None = Field(default=None, ge=1, le=4094)
+    zone: str = ""
+    status: Literal["up", "down", "admin_down", "unknown"] = "unknown"
+    description: str = ""
+
+
+class RouteEntry(BaseModel):
+    """Normalized routing table entry discovered from Cisco IOS-XE/ASA or Juniper Junos."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    destination_cidr: str
+    next_hop: str | None = None
+    interface: str = ""
+    protocol: str = "unknown"
+    metric: int | None = Field(default=None, ge=0)
+    administrative_distance: int | None = Field(default=None, ge=0)
+
+    @field_validator("destination_cidr")
+    @classmethod
+    def _norm_dest(cls, value: str) -> str:
+        return normalize_cidr(value)
+
+
+class DiscoveredFirewallTopology(BaseModel):
+    """Normalized topology, routes, ACLs, and KG entities discovered in read-only mode."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    device_id: str
+    vendor: Literal["cisco", "juniper"]
+    platform: str
+    hostname: str
+    environment: ActionEnvironment = "lab"
+    interfaces: tuple[NetworkInterfaceInfo, ...] = ()
+    routes: tuple[RouteEntry, ...] = ()
+    acl_rules: tuple[FirewallRule, ...] = ()
+    overly_permissive_rules: tuple[str, ...] = ()
+    firewall_node: DeviceNode
+    segments: tuple[NetworkSegmentNode, ...] = ()
+    kg_nodes: tuple[GraphNode, ...] = ()
+    kg_edges: tuple[GraphEdge, ...] = ()
+    evidence_digests: tuple[str, ...] = ()
+
+
+@runtime_checkable
+class ReadOnlyCommandTransport(Protocol):
+    """Minimal read-only CLI transport protocol (SSH/NETCONF/RESTCONF or offline fixture)."""
+
+    async def execute_readonly(self, command: str) -> str:
+        """Execute a strictly pre-validated read-only operational command and return stdout."""
+        ...
+
+
+class StaticCommandTransport:
+    """Deterministic in-memory command transport for offline lab/unit discovery testing."""
+
+    def __init__(self, outputs: Mapping[str, str]) -> None:
+        self._outputs: dict[str, str] = {
+            " ".join(cmd.strip().lower().split()): out for cmd, out in outputs.items()
+        }
+        self.executed_commands: list[str] = []
+
+    async def execute_readonly(self, command: str) -> str:
+        norm = " ".join(command.strip().lower().split())
+        self.executed_commands.append(norm)
+        return self._outputs.get(norm, "")
